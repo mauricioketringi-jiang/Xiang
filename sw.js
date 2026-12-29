@@ -1,4 +1,4 @@
-const CACHE='voice-reflex-advanced-stage-vf-v3';
+const CACHE='voice-reflex-advanced-stage-vf-v4';
 const SHELL=['./','./index.html','./stage-c-data.js','./learn-data.js','./learn-ui.js',
              './manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',event=>{

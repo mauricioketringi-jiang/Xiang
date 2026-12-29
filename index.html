@@ -2502,7 +2502,7 @@ function finishSession(){
   state.activeSession=null;persist();session=null;
   const gaps=gradeGap(accuracy,avg,validCount);
   const review=summaryReviewItems(completed);
-  const reviewMarkup=review.map((item,i)=>`<div class="review-item"><div class="review-detail"><strong>${i+1}. ${esc(item.answer)} · ${item.elapsed===null?'未计时':msText(item.elapsed)}${item.correct?' · 卡壳':' · 答错'}</strong><small>${esc(item.english)}${item.correct?'':' · 你的答案：'+esc(item.given)}</small></div><button class="btn ghost" data-review-index="${i}">🔊 重听</button></div>`).join('');
+  const reviewMarkup=review.map((item,i)=>`<div class="review-item"><div class="review-detail"><strong>${i+1}. ${esc(item.answer)} · ${item.elapsed===null?'未计时':msText(item.elapsed)}${item.correct?' · 卡壳':' · 答错'}</strong><small>${esc(item.english)}${item.correct?'':' · 你的答案：'+esc(item.given)}</small><button class="usBtn" data-us-review="${esc(item.english)}">美式发音</button></div><button class="btn ghost" data-review-index="${i}">🔊 重听</button></div>`).join('');
   $('summaryPanel').innerHTML=`<div class="summary-title">${passed||completed.mode!=='lesson'?'练习完成':'本关尚未通关'}</div>
     <div class="summary-stars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div>
     <div class="micro">${completed.mode==='lesson'?(passed?'本次已达通关标准':'正确率 ≥90% 且平均反应 &lt;1.5s 才能通关'):'自由/弱项训练不改变关卡通关记录；以下为本次表现'}</div>
@@ -2776,6 +2776,34 @@ function boot(){
 }
 boot();
 </script>
+
+<style>
+#usMode,.usBtn{padding:9px 13px;border-radius:10px;background:#e3f6ee;color:#096644;font-weight:700;margin:5px 0}
+#usMode[aria-pressed=true],.usBtn.primary{background:#08684e;color:white}
+#usSheet{border:0;border-radius:22px;padding:18px;margin:auto;width:min(94vw,490px);max-height:85vh;overflow:auto;color:#18382f;box-shadow:0 18px 65px #04261933}
+#usSheet::backdrop{background:#082c2877}
+#usSheet header,#usSheet footer{display:flex;gap:6px;align-items:center;justify-content:space-between}
+#usSheet p{font-size:13px;line-height:1.7;color:#506861;margin:10px 0}
+#usWords{display:flex;flex-wrap:wrap;gap:7px 4px;margin:14px 0;align-items:center}
+#usWords button{border-radius:12px;background:#eff4f6;color:#435668;padding:10px 8px;font:600 16px/1.5 system-ui;max-width:100%;overflow-wrap:anywhere}
+#usWords .strong{background:#e6f7ef;color:#096042}
+#usWords .focus{background:#0a604b;color:white}
+#usWords small{display:block;font:15px/1.65 Arial,sans-serif}
+#usWords em{display:block;font:12px/1.6 system-ui}
+#usWords b{font-size:23px;color:#aa5502}
+#usContour{font-size:16px;font-weight:700;color:#9c500a}
+</style>
+<dialog id="usSheet" aria-label="美式发音可视化">
+<header><strong>美式发音 · 跟读</strong><button class="usBtn" id="usClose">关闭</button></header>
+<p id="usText" lang="en-US"></p>
+<div id="usWords"></div>
+<div id="usContour"></div>
+<p>ˈ 主重音　ˌ 次重音　‿ 可连读<br>点词听独立读音，弱读请听整句。标注为中性语境的建议读法，实际合成音可能不同。</p>
+<footer><button class="usBtn" id="usSlow">0.7× 慢读</button><button class="usBtn primary" id="usFull">1.0× 整句</button></footer>
+</dialog>
+
+
+
 <script src="./learn-ui.js?v=vf3"></script>
 </body>
 </html>
