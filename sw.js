@@ -1,5 +1,5 @@
-const CACHE='voice-reflex-advanced-stage-vf-v4';
-const SHELL=['./','./index.html','./stage-c-data.js','./learn-data.js','./learn-ui.js',
+const CACHE='voice-reflex-advanced-stage-v6-0';
+const SHELL=['./','./coach-v6.js','./scenes-v6.js','./standalone.html','./industry-v5.js','./v5.js','./index.html','./stage-c-data.js','./learn-data.js','./learn-ui.js',
              './manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting()));
@@ -18,9 +18,9 @@ self.addEventListener('fetch',event=>{
     event.respondWith(caches.open(CACHE).then(async cache=>{
       try{
         const fresh=await fetch(event.request);
-        if(fresh.ok)cache.put('./index.html',fresh.clone()).catch(()=>{});
+        if(fresh.ok)cache.put('./'+(path||'index.html'),fresh.clone()).catch(()=>{});
         return fresh;
-      }catch(error){return (await cache.match('./index.html'))||Response.error();}
+      }catch(error){return (await cache.match('./'+(path||'index.html')))||Response.error();}
     }));
   }else if(SHELL.includes('./'+path)){
     event.respondWith(caches.open(CACHE).then(async cache=>{

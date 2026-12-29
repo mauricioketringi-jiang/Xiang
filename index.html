@@ -11,7 +11,7 @@
   <meta name="format-detection" content="telephone=no">
   <link rel="manifest" href="./manifest.webmanifest">
   <meta name="application-name" content="声音反射训练">
-  <title>英语数字与专业词汇 · 声音反射训练</title>
+  <title>英语数字与专业词汇 · 声音反射训练 V6.0</title>
   <style>
     :root { --green:#07C160; --dark:#079c50; --bg:#F7F8FA; --white:#fff; --ink:#1D2733; --muted:#8A939E; --line:#EAEFF1; --red:#EA5252; --gold:#E9AA37; --soft:#EAF9F1; --shadow:0 6px 24px rgba(20,48,36,.045); --safe-bottom:env(safe-area-inset-bottom,0px); }
     * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
@@ -2793,17 +2793,96 @@ boot();
 #usWords b{font-size:23px;color:#aa5502}
 #usContour{font-size:16px;font-weight:700;color:#9c500a}
 </style>
+<style>#bank5{margin:auto;width:min(95vw,500px);border:0;border-radius:20px;padding:16px;color:#143f35;max-height:92vh;overflow:auto}
+#bank5::backdrop{background:#082c2877}
+#bank5 header,#bank5 footer,.line5{display:flex;align-items:center;gap:6px;justify-content:space-between}
+#bank5 select,#search5,.line5 select{min-width:0;border:1px solid #c8ded7;color:#204b40;background:#f7fbf9;border-radius:9px;padding:9px 4px;font-size:16px}
+#bank5 select,#search5,#mine5,#progress5{width:100%;margin:4px 0;accent-color:#098962}
+#rows5{max-height:44vh;overflow:auto}
+#rows5 button,#exercise5 button{display:block;text-align:left;width:100%;font-size:15px;line-height:1.45}
+#rows5 button{background:#f2f8f6}
+#rows5 small{display:block;color:#526962;font-weight:400}
+#count5,#note5{font-size:13px;color:#006849;margin:8px 0}
+#exercise5:not([hidden])~*{display:none}
+#usWords button.active5{background:#ffdf90;color:#543106;box-shadow:inset 0 0 0 2px #ad6200}
+.line5>*{flex:1 1 auto}
+#usSheet button:disabled,#bank5 button:disabled{opacity:.5}
+#usSheet header{position:sticky;top:-18px;background:white;z-index:2}
+#progress5{height:6px}
+#usSheet small{color:inherit}
+#usSheet #usWords small{font-family:Arial,sans-serif}
+#usSheet audio[hidden]{display:none}
+#bank5 button,#usSheet button{min-height:40px}
+@media(max-width:360px){#usSheet,#bank5{padding:12px}.line5 .usBtn{padding:8px 5px}}
+</style>
+<dialog id="bank5" aria-label="工业英语题库">
+<header><strong>工业英语 · V6.0</strong><button class="usBtn" id="leave5">关闭</button></header>
+<select id="group5" aria-label="场景"><option value="all">全部 10 个场景 · 1,400 题</option></select>
+<input id="search5" type="search" placeholder="搜索英文或中文，如伺服" aria-label="搜索题库">
+<div class="line5"><label><input type="checkbox" id="wrong5"> 只看错题</label><button class="usBtn primary" id="quiz5">听音选义</button></div>
+<section id="exercise5" hidden></section>
+<div id="count5"></div><div id="rows5"></div>
+<footer><button class="usBtn" id="prev5">上一页</button><button class="usBtn" id="next5">下一页</button></footer>
+</dialog>
+
+<style>
+#coach6{margin:auto;background:#f3f8f7;color:#143832;border:0;border-radius:20px;padding:16px;width:min(96vw,500px);max-height:94vh;max-height:94dvh;overflow:auto;overscroll-behavior:contain}
+#coach6::backdrop{background:#092e29aa}
+#coach6 header{display:flex;align-items:center;justify-content:space-between;position:sticky;top:-16px;padding:4px 0;background:#f3f8f7;z-index:1}
+#coach6 .line5{flex-wrap:wrap}
+#coach6 select,#input6{background:white;font:16px system-ui;border:1px solid #c6dad6;border-radius:10px;padding:9px;color:#14483f}
+#input6{width:100%;resize:vertical}
+#coach6 button{min-height:42px;font-size:14px}
+#coach6 button[hidden]{display:none}
+#coach6 details,#thread6:not(:empty),#coach6 article{background:white;padding:12px;border-radius:14px;margin:10px 0;line-height:1.5}
+#coach6 summary{cursor:pointer;font-weight:bold;color:#135d4a}
+#coach6 p,#coach6 small{display:block;margin:6px 0;font-size:13px;color:#4b675f}
+#step6,#mode6,#feedback6,#sound6{color:#09654c;font-size:14px;line-height:1.5;margin:6px 0;white-space:pre-line}
+#thread6{white-space:pre-line;overflow:auto;max-height:24vh;overflow-wrap:anywhere}
+#question6,#answer6{display:block;font-size:18px;line-height:1.4;margin:6px 0}
+#launch6{display:block;margin:10px auto;background:#0c4961;color:white;padding:12px 18px}
+</style>
+<dialog id="coach6" aria-label="工业现场对话">
+<header><strong>现场对话 · V6.0</strong><button class="usBtn" id="close6">关闭</button></header>
+<div class="line5"><select id="scene6" aria-label="场景"></select><select id="role6" aria-label="我的角色"><option value="0">我是工程师</option><option value="1">我是客户</option></select></div>
+<div id="step6"></div>
+<label><input type="checkbox" id="free6"> 自由对话 · AI 陪练</label>
+<div id="mode6"></div>
+<article><strong id="question6" lang="en-US"></strong><p id="translation6"></p><button id="play6" class="usBtn">听对方说</button></article>
+<div id="thread6" aria-live="polite"></div>
+<button id="again6" class="usBtn" hidden>重听回应</button>
+<details id="hint6"><summary>查看参考回答</summary><b id="answer6" lang="en-US"></b><p id="cn6"></p></details>
+<button id="practice6" class="usBtn">参考句跟读 · 录音评估</button>
+<textarea id="input6" maxlength="350" rows="2" placeholder="说英语，或键入回答" aria-label="英语回答"></textarea>
+<div class="line5"><button id="mic6" class="usBtn primary">开始说话</button><button id="send6" class="usBtn">提交文字</button></div>
+<div id="feedback6" role="status"></div>
+<div class="line5"><button class="usBtn" id="back6">上一轮</button><button class="usBtn" id="next6">下一轮</button></div>
+<small>点击「开始说话」会调用浏览器语音识别，音频可能由浏览器服务商处理。录音评估在本机完成。对话仅供英语练习。</small>
+</dialog>
 <dialog id="usSheet" aria-label="美式发音可视化">
-<header><strong>美式发音 · 跟读</strong><button class="usBtn" id="usClose">关闭</button></header>
+<header><strong>美式跟读 · V6.0</strong><button class="usBtn" id="usClose">关闭</button></header>
 <p id="usText" lang="en-US"></p>
-<div id="usWords"></div>
+<progress id="progress5" max="1" value="0"></progress><div id="usWords"></div>
 <div id="usContour"></div>
-<p>ˈ 主重音　ˌ 次重音　‿ 可连读<br>点词听独立读音，弱读请听整句。标注为中性语境的建议读法，实际合成音可能不同。</p>
+<p>· 音节分界　ˈ 主重音　ˌ 次重音　‿ 可连读<br>音节按发音划分，点词听独立读音，弱读请听整句。标注为中性语境的建议读法，实际合成音可能不同。</p>
+<div class="line5">
+<select id="speed5" aria-label="跟读语速"><option value=".7">0.7×</option><option value="1" selected>1.0×</option><option value="1.2">1.2×</option></select>
+<select id="times5" aria-label="播放次数"><option value="3">3 遍</option><option value="5">5 遍</option><option value="10">10 遍</option><option value="-1">无限</option></select>
+<select id="gap5" aria-label="跟读间隔"><option value="2">停 2 秒</option><option value="4" selected>停 4 秒</option><option value="8">停 8 秒</option></select>
+</div>
+<div class="line5"><button class="usBtn primary" id="loop5">循环跟读</button><button class="usBtn" id="stop5">停止</button></div>
+<div class="line5"><button class="usBtn" id="record5">● 录音</button><button class="usBtn" id="compare5" disabled>示范 → 我的录音</button></div>
+<audio id="mine5" hidden controls></audio>
+<div id="sound6" role="status"></div><div id="note5" role="status"></div><small>录音仅本次试听，关闭即清除。</small>
 <footer><button class="usBtn" id="usSlow">0.7× 慢读</button><button class="usBtn primary" id="usFull">1.0× 整句</button></footer>
 </dialog>
 
 
 
-<script src="./learn-ui.js?v=vf3"></script>
+<script src="./industry-v5.js"></script>
+<script src="./v5.js"></script>
+<script src="./learn-ui.js?v=vf3&release=6"></script>
+<script src="./scenes-v6.js"></script>
+<script src="./coach-v6.js"></script>
 </body>
 </html>
